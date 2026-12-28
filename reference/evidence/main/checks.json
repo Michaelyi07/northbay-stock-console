@@ -1,0 +1,823 @@
+{
+  "meta": {
+    "started": "2026-12-28T20:30:33.933301+08:00",
+    "node": "v22.23.1",
+    "source": "fresh copy",
+    "network": "file + loopback only",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+    "passed": true
+  },
+  "finished": "2026-12-28T20:30:39.703321+08:00",
+  "tests": [
+    {
+      "test": "desktop width",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity FX",
+      "actual": [
+        20,
+        13,
+        4,
+        3,
+        5
+      ],
+      "expected": [
+        20,
+        13,
+        4,
+        3,
+        5
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 20,
+      "expected": 20,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": ".lot[aria-pressed=true] F51",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": ".bin[aria-pressed=true] F51",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#focus F51",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#lots .selected F51",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": ".lot[aria-pressed=true] F26",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": ".bin[aria-pressed=true] F26",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#focus F26",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#lots .selected F26",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": ".lot[aria-pressed=true] F82",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": ".bin[aria-pressed=true] F82",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#focus F82",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#lots .selected F82",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "unrelated bin",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "pick order",
+      "actual": [
+        "F51 · A01",
+        "F82 · B02"
+      ],
+      "expected": [
+        "F51 · A01",
+        "F82 · B02"
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "pick amounts",
+      "actual": [
+        "5 件",
+        "4 件"
+      ],
+      "expected": [
+        "5 件",
+        "4 件"
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity FX",
+      "actual": [
+        11,
+        4,
+        4,
+        3,
+        0
+      ],
+      "expected": [
+        11,
+        4,
+        4,
+        3,
+        0
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 11,
+      "expected": 11,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "warning",
+      "actual": "低于安全下限 2 件",
+      "expected": "低于安全下限 2 件",
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": ".lot[aria-pressed=true] F82",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": ".bin[aria-pressed=true] F82",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#focus F82",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#lots .selected F82",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "trace out",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "audit",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "shortage",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "wrong shortage",
+      "actual": 2,
+      "expected": 3,
+      "equal": false,
+      "intentionalMismatch": true
+    },
+    {
+      "test": ".lot[aria-pressed=true] F51",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": ".bin[aria-pressed=true] F51",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#focus F51",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "#lots .selected F51",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "zero batch trace",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity CT",
+      "actual": [
+        14,
+        12,
+        2,
+        0,
+        7
+      ],
+      "expected": [
+        14,
+        12,
+        2,
+        0,
+        7
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 14,
+      "expected": 14,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "same expiry",
+      "actual": [
+        "C11 · B01",
+        "C10 · A02"
+      ],
+      "expected": [
+        "C11 · B01",
+        "C10 · A02"
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "partial freeze",
+      "actual": [
+        "4 件",
+        "2 件"
+      ],
+      "expected": [
+        "4 件",
+        "2 件"
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity CT",
+      "actual": [
+        14,
+        12,
+        2,
+        0,
+        0
+      ],
+      "expected": [
+        14,
+        12,
+        2,
+        0,
+        0
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 14,
+      "expected": 14,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity FX",
+      "actual": [
+        11,
+        4,
+        4,
+        3,
+        0
+      ],
+      "expected": [
+        11,
+        4,
+        4,
+        3,
+        0
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 11,
+      "expected": 11,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "invalid ",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "invalid 0",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "invalid -2",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "invalid 1.2",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "invalid 1e2",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "invalid 猫",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "invalid 03",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "invalid 10000",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "max valid gap",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": false,
+      "expected": false,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity FX",
+      "actual": [
+        7,
+        0,
+        4,
+        3,
+        0
+      ],
+      "expected": [
+        7,
+        0,
+        4,
+        3,
+        0
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 7,
+      "expected": 7,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "no extra writes",
+      "actual": 2,
+      "expected": 2,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity FX",
+      "actual": [
+        20,
+        13,
+        4,
+        3,
+        5
+      ],
+      "expected": [
+        20,
+        13,
+        4,
+        3,
+        5
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 20,
+      "expected": 20,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "cleared",
+      "actual": 0,
+      "expected": 0,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity PK",
+      "actual": [
+        6,
+        5,
+        1,
+        0,
+        4
+      ],
+      "expected": [
+        6,
+        5,
+        1,
+        0,
+        4
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 6,
+      "expected": 6,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "today",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity PK",
+      "actual": [
+        6,
+        1,
+        1,
+        4,
+        0
+      ],
+      "expected": [
+        6,
+        1,
+        1,
+        4,
+        0
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 6,
+      "expected": 6,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "date floor",
+      "actual": "2026-06-16",
+      "expected": "2026-06-16",
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity GL",
+      "actual": [
+        7,
+        0,
+        5,
+        2,
+        0
+      ],
+      "expected": [
+        7,
+        0,
+        5,
+        2,
+        0
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 7,
+      "expected": 7,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "issue blocked",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity FX",
+      "actual": [
+        20,
+        13,
+        4,
+        3,
+        5
+      ],
+      "expected": [
+        20,
+        13,
+        4,
+        3,
+        5
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 20,
+      "expected": 20,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity FX",
+      "actual": [
+        20,
+        13,
+        4,
+        3,
+        5
+      ],
+      "expected": [
+        20,
+        13,
+        4,
+        3,
+        5
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 20,
+      "expected": 20,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity FX",
+      "actual": [
+        20,
+        8,
+        4,
+        8,
+        0
+      ],
+      "expected": [
+        20,
+        8,
+        4,
+        8,
+        0
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 20,
+      "expected": 20,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "quantity FX",
+      "actual": [
+        20,
+        0,
+        4,
+        16,
+        0
+      ],
+      "expected": [
+        20,
+        0,
+        4,
+        16,
+        0
+      ],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "balance",
+      "actual": 20,
+      "expected": 20,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "mobile width",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "preview short",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "external requests",
+      "actual": [],
+      "expected": [],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "console and page errors",
+      "actual": [],
+      "expected": [],
+      "equal": true,
+      "intentionalMismatch": false
+    }
+  ],
+  "errors": [],
+  "external": []
+}

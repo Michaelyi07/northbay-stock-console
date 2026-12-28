@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北库 · 器材仓预警</title><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}button,select,input{color:inherit;font:inherit;padding:8px 13px;background:white;border:1px solid var(--line);border-radius:8px;min-height:40px}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.52}button:hover:not(:disabled),select:hover{border-color:var(--accent)}:focus-visible{outline:3px solid #da741e;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.04em}h2{font-size:17px}h3{font-size:15px}section,article,aside{min-width:0}small,.muted{color:var(--muted);font-size:13px}strong,b{font-weight:650}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:21px}.scroll{overflow:auto}table{white-space:nowrap;width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid var(--line);padding:12px 14px}th{font-size:13px;color:var(--muted);background:var(--bg)}tr:last-child td{border:0}svg{display:block;max-width:100%}button{font-weight:600}main,header>div{width:min(1260px,94%);margin:auto}main{padding:24px 0 48px}header>div{padding:20px 0}header b{font-size:18px}main>*+*{margin-top:18px}.primary{background:var(--accent);color:white;border-color:transparent}.primary:hover{filter:brightness(1.12)}.zero{padding:20px;text-align:center;color:var(--muted)}@media(max-width:650px){main,header>div{width:92%}.panel{padding:14px}h1{font-size:21px}main{padding-top:16px}.row{gap:8px}}
+:root{--ink:#192744;--muted:#566781;--line:#d9e1ec;--accent:#2654c5;--bg:#edf1f7}header{background:white;border-bottom:1px solid var(--line)}header>div{padding:14px 0}.logo{display:grid;place-items:center;color:white;background:var(--accent);width:39px;height:39px;border-radius:10px}.stamp{font:600 12px Consolas,monospace;letter-spacing:.13em;color:var(--accent)}#reset{color:#9c361a}.panel{border-radius:11px}.filters{gap:16px}.filters label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}.filters input,.filters select{font-size:14px;color:var(--ink);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);padding:0;overflow:hidden}.metrics article{display:grid;padding:17px 22px;gap:3px;border-right:1px solid var(--line)}.metrics article:last-child{border:0}.metrics strong{font-size:32px;line-height:1.15}.metrics .focus{background:#234fc0;color:white}.focus small{color:#e1ecff}.warn{color:#ad410d;background:#fff2df}.flag{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px}.ok{color:#0b6753;background:#daf7ef}.ice{color:#445b8a;background:repeating-linear-gradient(-45deg,#dae5fa,#dae5fa 5px,#eef4ff 5px,#eef4ff 10px)}.dim{background:#ecf0f5;color:#53647e}
+.workspace{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:16px;align-items:start}.workspace>div{min-width:0;display:grid;gap:16px}.axis,.lot{display:grid;grid-template-columns:90px 1fr 90px 74px;align-items:center;gap:12px;width:100%;padding:9px 10px;text-align:left}.axis{margin-top:6px;font-size:12px;color:var(--muted)}.lot{border-color:transparent;font-weight:400;margin:2px 0}.lot b{font-family:Consolas,monospace}.lot>span:last-child,.axis>span:last-child{text-align:right}.lot svg{width:100%;height:26px}.lot[aria-pressed=true],.bin[aria-pressed=true],tr.selected td{background:#eaf1ff;color:#1544a7}.lot[aria-pressed=true],.bin[aria-pressed=true]{border:1px solid #295bd3;box-shadow:inset 3px 0 #295bd3}.lot .flag{text-align:center}
+#bins{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.bin{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 10px;font-family:Consolas,monospace}.bin:disabled{background:#f1f4f9;color:#64748b;opacity:1;border-color:transparent}.bin span{font-size:12px}
+#pick{display:flex;flex-direction:column;gap:13px;border-top:4px solid #295bd3}#qty{width:100%;font-size:20px;font-weight:600;letter-spacing:.04em}.ticket{display:grid;grid-template-columns:1fr auto;gap:7px;padding:12px;background:#f2f6fd;border-radius:7px}.ticket b{color:#1848ba}#alert{width:100%;text-align:left;border:none}#reason{border-left:3px solid #c85a12;padding:6px 12px}#commit{width:100%;padding:11px}.history{padding:10px 0;border-bottom:1px dashed var(--line)}.history:last-child{border:0}.info{background:#14284b;color:white}.info small{color:#c5d4f1}.info h2{margin:6px 0}#trace{padding-top:10px}#trace div{padding:8px 0;border-top:1px solid #435577}#trace span{font:14px Consolas,monospace}.scroll{margin-top:12px}#notice{color:#135747}#notice:empty{display:none}
+@media(max-width:990px){.workspace{grid-template-columns:1fr}.metrics article{padding:14px}.bin{justify-content:space-around}}
+@media(max-width:650px){.metrics{grid-template-columns:repeat(2,1fr)}.metrics article{border-bottom:1px solid var(--line);padding:12px}.metrics article:first-child{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}.metrics strong{font-size:24px}.filters{gap:8px}.filters label{justify-content:space-between;width:100%}.filters select,.filters input{width:70%}.axis,.lot{grid-template-columns:66px 1fr 68px 44px;gap:5px;padding:8px 4px;font-size:12px}.lot .flag{padding:3px 0}.bin{display:grid;gap:0;padding:4px 0}header small{display:none}.lot b{font-size:12px}#reset{font-size:13px}}</style>
+<body><header><div class="row spread"><div class="row"><span class="logo"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 13-7 13 7v13l-13 7-13-7zM3 10l13 7 13-7M16 17v13M10 6l13 7v6"/></svg></span><b>北库 · 影像器材</b><small>仓储调度　/　出库演练</small></div><button id="reset">重置演练</button></div></header>
+<main><div class="row spread"><div><div class="stamp">STOCK CONTROL　/　01</div><h1>批次追溯与临期缺货预警</h1></div>
+<div class="filters row"><label>品类<select id="sku"></select></label><label>业务日<input type="date" id="date" min="2026-06-15" max="2026-07-31"></label><label>临期<select id="limit"><option value="3">3 天</option><option value="7" selected>7 天</option><option value="14">14 天</option><option value="30">30 天</option></select></label><button id="clear">清空筛选</button></div></div>
+<section id="metrics" class="panel metrics" aria-live="polite"></section>
+<div class="workspace"><div><section class="panel"><div class="row spread"><h2>批次时间带</h2><small>按有效期排序　·　点选查流水</small></div>
+<div class="axis"><span>批号 / 库位</span><span>到期距今 · 最长 45 天</span><span>状态</span><span>可用</span></div><div id="timeline"></div></section>
+<section class="panel"><div class="row spread"><h2>库位图</h2><small>A 恒温架　 B 周转架　 C 隔离架</small></div><div id="bins"></div></section>
+<section class="panel"><h2>库存明细 <small>／ 件</small></h2><div class="scroll" tabindex="0"><table aria-label="库存明细"><thead><tr><th>批次</th><th>库位</th><th>有效期</th><th>账面</th><th>可用</th><th>冻结</th><th>过期未冻</th></tr></thead><tbody id="lots"></tbody></table></div></section></div>
+<div><section class="panel" id="pick"><div class="row spread"><h2>领用申请</h2><span id="safety"></span></div>
+<label>申请数量 / 件<input id="qty" type="text" inputmode="numeric" autocomplete="off" aria-describedby="plan"></label>
+<div class="muted">先到期先出库 · 跨库位分配</div><div id="plan" aria-live="polite"></div>
+<button id="alert" class="warn" hidden aria-expanded="false"></button><div id="reason" hidden></div>
+<button class="primary" id="commit">确认出库</button><div role="status" id="notice"></div></section>
+<aside class="panel info"><small>批次追溯　/　流水与结余</small><h2 id="focus"></h2><small id="location"></small><div id="trace"></div></aside>
+<section class="panel"><h2>本次出库记录 <small>／ 全品类</small></h2><div id="history"></div></section></div></div>
+</main>
+<script>
+'use strict'
+function balances(db,sku,date,journal){
+ const moves=db.moves.concat(journal.flatMap(j=>j.lines))
+ return db.lots.filter(x=>x.sku===sku).map(lot=>{
+   const log=moves.filter(m=>m.lot===lot.id)
+   const on=log.reduce((n,m)=>n+m.delta,0)
+   const days=(Date.parse(lot.expiry)-Date.parse(date))/86400000
+   const expired=days<0?on-lot.frozen:0
+   const free=on-lot.frozen-expired
+   return {...lot,log,on,days,expired,free,first:log.map(m=>m.date).sort()[0]}
+ }).sort((a,b)=>a.expiry.localeCompare(b.expiry)||a.first.localeCompare(b.first)||a.id.localeCompare(b.id))
+}
+function summary(rows,limit){
+ const sum=k=>rows.reduce((n,r)=>n+r[k],0)
+ return {on:sum('on'),free:sum('free'),frozen:sum('frozen'),expired:sum('expired'),
+   soon:rows.reduce((n,r)=>n+(r.days>=0&&r.days<=limit?r.free:0),0)}
+}
+function plan(rows,input){
+ if(!/^[1-9][0-9]{0,3}$/.test(String(input))) return null
+ let gap=Number(input)
+ const picks=[]
+ for(const r of rows){
+   const qty=Math.min(gap,r.free)
+   if(qty>0){picks.push({lot:r.id,bin:r.bin,delta:-qty});gap-=qty}
+ }
+ return {gap,picks}
+}
+function transact(rows,input,journal,date){
+ const proposal=plan(rows,input)
+ if(!proposal||proposal.gap)return false
+ const ref='OUT-'+String(journal.length+1).padStart(3,'0')
+ journal.push({ref,sku:rows[0].sku,qty:Number(input),date,lines:proposal.picks.map(p=>({...p,date,ref}))})
+ return true
+}
+const el=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+async function boot(){
+ const data=/*LOCAL_DATA*/null ?? await fetch('/inputs/stock.json').then(r=>{if(!r.ok)throw Error();return r.json()})
+ const sku=el('sku'),date=el('date'),limit=el('limit'),qty=el('qty'),warn=el('alert'),reason=el('reason')
+let journal=[],selected,rows,t
+for(const x of data.catalog)sku.add(new Option(x.sku+' · '+x.name,x.sku))
+const item=()=>data.catalog.find(x=>x.sku===sku.value)
+const flag=(cls,msg)=>'<span class="flag '+cls+'">'+msg+'</span>'
+function resetView(){
+ sku.selectedIndex=0;date.value=date.min=journal.at(-1)?.date||data.asOf;limit.value='7'
+ changeSku()
+}
+function changeSku(){
+ qty.value=item().suggest
+ selected=null
+ el('notice').textContent=''
+ draw()
+}
+function preview(){
+ const result=plan(rows,qty.value)
+ warn.hidden=true;reason.hidden=true;warn.setAttribute('aria-expanded','false')
+ el('commit').disabled=true
+ if(!result){
+   el('plan').innerHTML=flag('warn','请输入 1 至 9999 的整数，不带前导零')
+   return
+ }
+ el('plan').innerHTML='<div class="ticket">'+(result.picks.map(x=>'<span>'+esc(x.lot)+' · '+esc(x.bin)+'</span><b>'+(-x.delta)+' 件</b>').join('')||'<span>暂无可分配批次</span>')+'</div>'
+ if(result.gap){
+   warn.hidden=false
+   warn.textContent='短缺 '+result.gap+' 件　·　查看缺口来源 ↓'
+   reason.textContent='账面 '+t.on+' − 冻结 '+t.frozen+' − 过期未冻 '+t.expired+' = 可用 '+t.free+' 件。申请 '+qty.value+' 件，缺 '+result.gap+' 件。整单暂缓，预览未扣库。'
+ }else el('commit').disabled=false
+}
+function draw(){
+ rows=balances(data,sku.value,date.value,journal)
+ t=summary(rows,+limit.value)
+ if(!rows.some(r=>r.id===selected))selected=(rows.find(r=>r.free)||rows[0]).id
+ el('metrics').innerHTML=[['on','账面总量',rows.length+' 个批次'],['free','可用','安全下限 '+item().min],['frozen','冻结','暂停领用'],['expired','过期未冻','排除冻结件'],['soon','临期可用','≤ '+limit.value+' 天 · 含今日']].map(([k,label,tip])=>'<article class="'+(k==='free'?'focus':k==='soon'&&t.soon?'warn':'')+'"><span>'+label+' / 件</span><strong id="'+k+'">'+t[k]+'</strong><small>'+tip+'</small></article>').join('')
+ el('safety').innerHTML=t.free<item().min?flag('warn','低于安全下限 '+(item().min-t.free)+' 件'):flag('ok','可用量充足')
+ el('timeline').innerHTML=rows.map(r=>{
+   const state=!r.on?'已出清':!r.free&&r.frozen===r.on?'全冻结':r.days<0?'已过期':r.days<=+limit.value?'临期':'可用'
+   const color=state==='临期'?'#d56a18':state==='可用'?'#3164d6':'#8295b2'
+   const dist=Math.min(45,Math.max(0,r.days))*4+6
+   return '<button class="lot" data-id="'+esc(r.id)+'" aria-pressed="'+(selected===r.id)+'"><span><b>'+esc(r.id)+' / '+esc(r.bin)+'</b><br>'+r.expiry.slice(5)+'</span><span><svg viewBox="0 0 192 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12h180" stroke="#e0e7f3" stroke-width="7"/><path d="M6 12H'+dist+'" stroke="'+color+'" stroke-width="7"/><rect x="'+(dist-2)+'" y="4" width="4" height="16" fill="'+color+'"/></svg><small>'+(r.days<0?'已过 '+(-r.days)+' 天':r.days===0?'今日到期':'剩 '+r.days+' 天')+'</small></span>'+flag(state==='临期'?'warn':state==='全冻结'?'ice':state==='可用'?'ok':'dim',state)+'<span><b>'+r.free+'</b>'+(r.frozen?'<br><small>冻 '+r.frozen+'</small>':'')+'</span></button>'
+ }).join('')
+ el('bins').innerHTML=data.bins.map(bin=>{
+   const r=rows.find(r=>r.bin===bin.id)
+   return '<button class="bin" data-id="'+esc(r?.id||'')+'" aria-pressed="'+(r?.id===selected)+'" '+(r?'':'disabled')+'>'+esc(bin.id)+'<span>'+esc(r?.id||'—')+'</span></button>'
+ }).join('')
+ el('lots').innerHTML=rows.map(r=>'<tr class="'+(r.id===selected?'selected':'')+'"><td>'+[r.id,r.bin,r.expiry,r.on,r.free,r.frozen,r.expired].map(esc).join('</td><td>')+'</td></tr>').join('')
+ const x=rows.find(r=>r.id===selected)
+ el('focus').textContent=x.id+'　/　'+x.bin+'　·　'+item().name
+ el('location').textContent=data.bins.find(b=>b.id===x.bin).zone+'　有效期 '+x.expiry+'　可用 '+x.free+' 件'
+ let balance=0
+ el('trace').innerHTML=x.log.map(m=>{
+    balance+=m.delta
+    return '<div class="row spread"><span>'+m.date+'　'+esc(m.ref)+'</span><span>'+(m.delta>0?'+':'')+m.delta+'　余 '+balance+'</span></div>'
+ }).join('')
+ el('history').innerHTML=journal.slice().reverse().map(j=>'<div class="history"><b>'+j.ref+'　'+esc(j.sku)+'　'+j.qty+' 件</b>　<small>'+j.date+'</small><p>'+j.lines.map(p=>esc(p.lot)+' / '+esc(p.bin)+' × '+(-p.delta)).join('　')+'</p></div>').join('')||'<p class="muted">尚无模拟出库记录</p>'
+ preview()
+}
+for(const id of ['timeline','bins'])el(id).onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||b.disabled)return
+ selected=b.dataset.id;draw()
+ el(id).querySelector('[aria-pressed=true]').focus({preventScroll:true})
+}
+warn.onclick=()=>{reason.hidden=!reason.hidden;warn.setAttribute('aria-expanded',!reason.hidden)}
+qty.oninput=()=>{el('notice').textContent='';preview()}
+el('commit').onclick=()=>{
+ if(!date.checkValidity()||!date.value){el('notice').textContent='请先选择有效业务日';return}
+ rows=balances(data,sku.value,date.value,journal)
+ if(!transact(rows,qty.value,journal,date.value))return
+ date.min=date.value
+ const last=journal.at(-1)
+ selected=last.lines.at(-1).lot
+ draw()
+ el('notice').textContent=last.ref+' 已出库 '+last.qty+' 件，余 '+t.free+' 件。上方为下次申请预览。'
+}
+date.required=true
+date.onchange=()=>{
+ const invalid=!date.checkValidity()
+ if(invalid)date.value=date.min
+ el('notice').textContent=invalid?'日期超出范围，已回到最早可选日。':''
+ draw()
+}
+sku.onchange=changeSku
+limit.onchange=draw
+el('clear').onclick=resetView
+el('reset').onclick=()=>{journal=[];resetView()}
+resetView()
+}
+boot().catch(err=>{document.querySelector('main').textContent='输入读取失败，请从题包根目录启动本地服务或使用独立预览。';console.error(err)})
+</script></body></html>
